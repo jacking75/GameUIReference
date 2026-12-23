@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "references": [
+    {
+      "id": "f1-2019",
+      "title": "F1 2019",
+      "url": "https://interfaceingame.com/games/f1-2019/",
+      "source": "interfaceingame",
+      "evidence_kind": "shipped_reference",
+      "verification": "page_listing_only_not_inspected_screen",
+      "genres": [
+        "racing",
+        "simulation"
+      ],
+      "screens": [
+        "hud",
+        "main-menu",
+        "quest",
+        "results",
+        "settings",
+        "loading"
+      ],
+      "platforms": [
+        "pc",
+        "ps4",
+        "xbox one"
+      ],
+      "note": "Race screens, progress and setup are listed; inspect how race-critical info is prioritized."
+    },
+    {
+      "id": "trackmania-turbo",
+      "title": "Trackmania Turbo",
+      "url": "https://interfaceingame.com/games/trackmania-turbo/",
+      "source": "interfaceingame",
+      "evidence_kind": "shipped_reference",
+      "verification": "page_listing_only_not_inspected_screen",
+      "genres": [
+        "racing",
+        "simulation"
+      ],
+      "screens": [
+        "hud",
+        "inventory",
+        "level-select",
+        "loading",
+        "lobby",
+        "main-menu",
+        "results",
+        "settings"
+      ],
+      "platforms": [
+        "pc",
+        "ps4",
+        "xbox one"
+      ],
+      "note": "In-game, level and scoreboard categories; explore timed race and restart UI."
+    },
+    {
+      "id": "witcher-3",
+      "title": "The Witcher 3: Wild Hunt",
+      "url": "https://interfaceingame.com/games/the-witcher-3-wild-hunt/",
+      "source": "interfaceingame",
+      "evidence_kind": "shipped_reference",
+      "verification": "page_listing_only_not_inspected_screen",
+      "genres": [
+        "rpg",
+        "action"
+      ],
+      "screens": [
+        "hud",
+        "inventory",
+        "map",
+        "quest",
+        "dialogue",
+        "main-menu",
+        "settings",
+        "shop",
+        "progression",
+        "tutorial",
+        "character-select"
+      ],
+      "platforms": [],
+      "note": "Inventory, quest, map, skill tree and store categories listed. Inspect specific relevant captures."
+    },
+    {
+      "id": "torchlight-ii",
+      "title": "Torchlight II",
+      "url": "https://interfaceingame.com/games/torchlight-ii/",
+      "source": "interfaceingame",
+      "evidence_kind": "shipped_reference",
+      "verification": "page_listing_only_not_inspected_screen",
+      "genres": [
+        "rpg",
+        "action"
+      ],
+      "screens": [
+        "hud",
+        "inventory",
+        "quest",
+        "map",
+        "dialogue",
+        "main-menu",
+        "settings",
+        "shop",
+        "progression",
+        "tutorial",
+        "character-select"
+      ],
+      "platforms": [],
+      "note": "Inventory and character/equipment related screens listed; inspect comparison and selection layout."
+    },
+    {
+      "id": "civilization-vi",
+      "title": "Sid Meier's Civilization VI",
+      "url": "https://interfaceingame.com/games/sid-meiers-civilization-vi/",
+      "source": "interfaceingame",
+      "evidence_kind": "shipped_reference",
+      "verification": "page_listing_only_not_inspected_screen",
+      "genres": [
+        "strategy",
+        "simulation"
+      ],
+      "screens": [
+        "hud",
+        "map",
+        "dialogue",
+        "inventory",
+        "main-menu",
+        "settings",
+        "progression",
+        "tutorial",
+        "character-select",
+        "level-select"
+      ],
+      "platforms": [
+        "pc",
+        "nintendo switch"
+      ],
+      "note": "Production, rankings and map categories listed; inspect dense management panels."
+    },
+    {
+      "id": "cities-skylines",
+      "title": "Cities: Skylines",
+      "url": "https://interfaceingame.com/games/cities-skylines/",
+      "source": "interfaceingame",
+      "evidence_kind": "shipped_reference",
+      "verification": "page_listing_only_not_inspected_screen",
+      "genres": [
+        "simulation",
+        "strategy"
+      ],
+      "screens": [
+        "hud",
+        "level-select",
+        "loading",
+        "main-menu",
+        "settings",
+        "tutorial"
+      ],
+      "platforms": [],
+      "note": "In-game, stats and tutorial categories listed; inspect hierarchy in busy simulation displays."
+    },
+    {
+      "id": "frostpunk",
+      "title": "Frostpunk",
+      "url": "https://interfaceingame.com/games/frostpunk/",
+      "source": "interfaceingame",
+      "evidence_kind": "shipped_reference",
+      "verification": "page_listing_only_not_inspected_screen",
+      "genres": [
+        "strategy",
+        "simulation",
+        "survival"
+      ],
+      "screens": [
+        "hud",
+        "inventory",
+        "quest",
+        "progression",
+        "character-select",
+        "dialogue",
+        "level-select",
+        "loading",
+        "main-menu",
+        "settings",
+        "tutorial"
+      ],
+      "platforms": [],
+      "note": "In-game, quest and skill tree categories listed; inspect priority of resources and alerts."
+    },
+    {
+      "id": "overcooked-2",
+      "title": "Overcooked! 2",
+      "url": "https://interfaceingame.com/games/overcooked-2/",
+      "source": "interfaceingame",
+      "evidence_kind": "shipped_reference",
+      "verification": "page_listing_only_not_inspected_screen",
+      "genres": [
+        "action",
+        "simulation",
+        "party"
+      ],
+      "screens": [
+        "hud",
+        "level-select",
+        "loading",
+        "lobby",
+        "map",
+        "main-menu",
+        "settings",
+        "tutorial",
+        "character-select",
+        "dialogue"
+      ],
+      "platforms": [],
+      "note": "Lobby, in-game, map and level select categories listed; inspect multiplayer and objective presentation."
+    },
+    {
+      "id": "undercover-at-redline-hud",
+      "title": "Undercover at Redline (concept inspired by Driver)",
+      "url": "https://opengame.io/gui?set=undercover-at-redline&screen=hud",
+      "source": "opengame",
+      "evidence_kind": "generated_style_reference",
+      "verification": "api_metadata_only_not_inspected_screen",
+      "genres": [
+        "racing"
+      ],
+      "screens": [
+        "hud"
+      ],
+      "platforms": [],
+      "note": "Official API returned this synthetic HUD; inspect only as visual inspiration."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "opengame",
+      "name": "OpenGame Game UI Database",
+      "url": "https://opengame.io/gui",
+      "evidence_kind": "generated_style_reference",
+      "access": "official_api",
+      "api": "https://gui.opengame.io/v1/search",
+      "docs": "https://github.com/opengamehq/game-ui-database",
+      "license": "https://github.com/opengamehq/game-ui-database/blob/main/LICENSE.md",
+      "note": "AI-generated screens and clips inspired by games; not authentic shipped UX. API/CLI/MCP without API key for public searches. Keep citation and licensing notice; no mirroring."
+    },
+    {
+      "id": "interfaceingame",
+      "name": "Interface In Game",
+      "url": "https://interfaceingame.com/",
+      "evidence_kind": "shipped_reference",
+      "access": "manual_link_only",
+      "terms": "https://interfaceingame.com/terms-and-conditions/",
+      "note": "Browse the public gallery manually. Terms prohibit scraping. Actual game captures are references; do not redistribute assets."
+    },
+    {
+      "id": "gameuidatabase",
+      "name": "Game UI Database",
+      "url": "https://www.gameuidatabase.com/",
+      "evidence_kind": "shipped_reference",
+      "access": "manual_link_only",
+      "note": "Inspect the game and screen in the browser if permitted. Direct automated access was unavailable during setup; do not bypass. No verified API."
+    },
+    {
+      "id": "magnific",
+      "name": "Magnific stock game UI",
+      "url": "https://www.magnific.com/free-photos-vectors/mmo-game-ui/2",
+      "evidence_kind": "stock_asset_reference",
+      "access": "manual_link_only",
+      "terms": "https://www.magnific.com/legal/terms-of-use",
+      "note": "Visual style and component inspiration, not proof of usable game interaction. Check each asset license before any use."
+    }
+  ]
+}

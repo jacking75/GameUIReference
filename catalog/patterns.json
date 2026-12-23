@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "patterns": [
+    {
+      "id": "hud",
+      "title": "HUD / 인게임",
+      "opengame_type": "hud",
+      "aliases": [
+        "hud",
+        "인게임",
+        "전투 ui",
+        "계기판",
+        "레이싱 hud"
+      ],
+      "interface_element": "in-game",
+      "genres": [
+        "racing",
+        "action",
+        "shooter",
+        "rpg",
+        "simulation"
+      ],
+      "player_decision": "What should the player notice or do next while playing?",
+      "anatomy": [
+        "primary objective",
+        "critical status",
+        "contextual prompts",
+        "secondary telemetry"
+      ],
+      "states": [
+        "normal",
+        "critical/low resource",
+        "objective ready",
+        "paused/hidden"
+      ],
+      "acceptance": "Normal vs critical vs completed; screen priority and prompt must follow live state, not static labels."
+    },
+    {
+      "id": "inventory",
+      "title": "Inventory / 인벤토리",
+      "opengame_type": "inventory",
+      "aliases": [
+        "inventory",
+        "인벤토리",
+        "가방",
+        "아이템창"
+      ],
+      "interface_element": "inventory",
+      "genres": [
+        "rpg",
+        "mmo",
+        "survival",
+        "action"
+      ],
+      "player_decision": "Can the player find, compare, equip or discard the right item?",
+      "anatomy": [
+        "item grid/list",
+        "selection detail",
+        "comparison",
+        "capacity",
+        "actions"
+      ],
+      "states": [
+        "empty",
+        "populated",
+        "full",
+        "disabled/locked"
+      ],
+      "acceptance": "Test acquire, select, compare, equip, overflow and cancel; controller focus returns to valid item."
+    },
+    {
+      "id": "main-menu",
+      "title": "Main menu / 메인 메뉴",
+      "opengame_type": "main menu",
+      "aliases": [
+        "main menu",
+        "메인 메뉴",
+        "시작 메뉴",
+        "타이틀"
+      ],
+      "interface_element": "main-menu",
+      "genres": [
+        "all"
+      ],
+      "player_decision": "Can a first-time player start and a returning player resume safely?",
+      "anatomy": [
+        "primary action",
+        "continue/new",
+        "settings",
+        "exit",
+        "profile"
+      ],
+      "states": [
+        "new player",
+        "saved game",
+        "unavailable continue",
+        "confirmation"
+      ],
+      "acceptance": "No save cannot activate continue; new game with an existing save requests confirmation."
+    },
+    {
+      "id": "map",
+      "title": "Map / 지도",
+      "opengame_type": "maps",
+      "aliases": [
+        "map",
+        "지도",
+        "미니맵",
+        "월드맵"
+      ],
+      "interface_element": "map",
+      "genres": [
+        "rpg",
+        "mmo",
+        "racing",
+        "action",
+        "strategy"
+      ],
+      "player_decision": "Where am I and where should I go?",
+      "anatomy": [
+        "player marker",
+        "objective",
+        "legend",
+        "zoom/pan",
+        "route"
+      ],
+      "states": [
+        "unknown region",
+        "discovered",
+        "tracked objective",
+        "unreachable"
+      ],
+      "acceptance": "Marker corresponds to runtime world position; unreachable route not presented as available."
+    },
+    {
+      "id": "quest",
+      "title": "Quests & objectives / 퀘스트",
+      "opengame_type": "quests and objectives",
+      "aliases": [
+        "quest",
+        "mission",
+        "objective",
+        "퀘스트",
+        "미션",
+        "목표"
+      ],
+      "interface_element": "quest",
+      "genres": [
+        "rpg",
+        "mmo",
+        "action",
+        "racing",
+        "simulation"
+      ],
+      "player_decision": "What remains to do, and how can I submit or complete it?",
+      "anatomy": [
+        "objective list",
+        "progress",
+        "requirements",
+        "reward",
+        "destination"
+      ],
+      "states": [
+        "locked",
+        "in progress",
+        "ready to submit",
+        "completed"
+      ],
+      "acceptance": "Same aggregate progress with unmet subcondition must not show ready. Actual submission is separately verified."
+    },
+    {
+      "id": "dialogue",
+      "title": "Dialogue / 대화",
+      "opengame_type": "dialogue",
+      "aliases": [
+        "dialogue",
+        "대화",
+        "선택지",
+        "npc"
+      ],
+      "interface_element": "dialogue",
+      "genres": [
+        "rpg",
+        "adventure",
+        "mmo"
+      ],
+      "player_decision": "Who is speaking, what is the choice, and when will it commit?",
+      "anatomy": [
+        "speaker",
+        "text",
+        "choice",
+        "continue",
+        "history"
+      ],
+      "states": [
+        "line",
+        "choices",
+        "disabled choice",
+        "exit"
+      ],
+      "acceptance": "Keyboard and controller can select choices, back cancels where allowed, long localized text wraps."
+    },
+    {
+      "id": "settings",
+      "title": "Settings / 설정",
+      "opengame_type": "settings",
+      "aliases": [
+        "settings",
+        "설정",
+        "옵션",
+        "그래픽",
+        "접근성"
+      ],
+      "interface_element": "settings",
+      "genres": [
+        "all"
+      ],
+      "player_decision": "Can players understand and safely apply changes?",
+      "anatomy": [
+        "category tabs",
+        "control labels",
+        "actual values",
+        "defaults",
+        "apply/cancel"
+      ],
+      "states": [
+        "current",
+        "dirty",
+        "pending confirm",
+        "reverted"
+      ],
+      "acceptance": "Test changes, reset, cancel, focus order, resolution timeout and persistence after restart."
+    },
+    {
+      "id": "shop",
+      "title": "Shop & crafting / 상점",
+      "opengame_type": "shop and crafting",
+      "aliases": [
+        "shop",
+        "store",
+        "crafting",
+        "상점",
+        "제작",
+        "구매"
+      ],
+      "interface_element": "store",
+      "genres": [
+        "rpg",
+        "mmo",
+        "simulation",
+        "strategy"
+      ],
+      "player_decision": "What will I receive and what does it cost?",
+      "anatomy": [
+        "list",
+        "price/currency",
+        "stock",
+        "details",
+        "confirmation"
+      ],
+      "states": [
+        "affordable",
+        "unaffordable",
+        "sold out",
+        "success/failure"
+      ],
+      "acceptance": "Buy once, insufficient funds cannot commit, inventory/currency and message reflect outcome."
+    },
+    {
+      "id": "results",
+      "title": "Results / 결과",
+      "opengame_type": "results",
+      "aliases": [
+        "results",
+        "scoreboard",
+        "결과",
+        "스코어",
+        "성적"
+      ],
+      "interface_element": "scoreboard",
+      "genres": [
+        "racing",
+        "action",
+        "shooter",
+        "sports",
+        "strategy"
+      ],
+      "player_decision": "How did I do, why, and what comes next?",
+      "anatomy": [
+        "outcome",
+        "score/time",
+        "breakdown",
+        "rewards",
+        "retry/continue"
+      ],
+      "states": [
+        "win",
+        "loss",
+        "timeout",
+        "new record"
+      ],
+      "acceptance": "Distinguish unfinished run from success; displayed result agrees with actual objective and earned reward."
+    },
+    {
+      "id": "progression",
+      "title": "Skills & progression / 성장",
+      "opengame_type": "skills and abilities",
+      "aliases": [
+        "skill",
+        "skill tree",
+        "progression",
+        "성장",
+        "스킬",
+        "스킬트리"
+      ],
+      "interface_element": "skill-tree",
+      "genres": [
+        "rpg",
+        "mmo",
+        "action",
+        "strategy"
+      ],
+      "player_decision": "Which upgrade is available, what is its cost, what does it change?",
+      "anatomy": [
+        "dependencies",
+        "points",
+        "details",
+        "locked reasons",
+        "purchase"
+      ],
+      "states": [
+        "locked",
+        "available",
+        "insufficient",
+        "learned"
+      ],
+      "acceptance": "Prerequisite and point checks; prevent double spend; learned status follows data."
+    },
+    {
+      "id": "lobby",
+      "title": "Lobby / 로비",
+      "opengame_type": "lobby",
+      "aliases": [
+        "lobby",
+        "matchmaking",
+        "로비",
+        "매칭"
+      ],
+      "interface_element": "lobby",
+      "genres": [
+        "mmo",
+        "shooter",
+        "racing",
+        "sports"
+      ],
+      "player_decision": "Who is ready and what happens when matchmaking starts?",
+      "anatomy": [
+        "party",
+        "ready state",
+        "mode",
+        "queue",
+        "cancel"
+      ],
+      "states": [
+        "waiting",
+        "ready",
+        "searching",
+        "disconnect"
+      ],
+      "acceptance": "Start requires intended readiness; cancel and disconnect cannot leave stale searching UI."
+    },
+    {
+      "id": "tutorial",
+      "title": "Tutorial / 튜토리얼",
+      "opengame_type": "tutorial and training",
+      "aliases": [
+        "tutorial",
+        "training",
+        "onboarding",
+        "튜토리얼",
+        "훈련"
+      ],
+      "interface_element": "tutorial",
+      "genres": [
+        "all"
+      ],
+      "player_decision": "Can a player discover the required action without guessing?",
+      "anatomy": [
+        "step",
+        "input hint",
+        "target",
+        "feedback",
+        "skip/retry"
+      ],
+      "states": [
+        "instruction",
+        "attempt",
+        "incorrect",
+        "completed"
+      ],
+      "acceptance": "A wrong action doesn't advance; correct action triggers feedback; test keyboard/gamepad labels."
+    },
+    {
+      "id": "character-select",
+      "title": "Character select / 캐릭터 선택",
+      "opengame_type": "character and team select",
+      "aliases": [
+        "character",
+        "character select",
+        "team select",
+        "캐릭터",
+        "캐릭터 선택"
+      ],
+      "interface_element": "character",
+      "genres": [
+        "rpg",
+        "mmo",
+        "fighting",
+        "sports"
+      ],
+      "player_decision": "Can I distinguish selectable choices and commit the intended character?",
+      "anatomy": [
+        "roster",
+        "preview",
+        "attributes",
+        "lock reason",
+        "confirm"
+      ],
+      "states": [
+        "selected",
+        "locked",
+        "unavailable",
+        "confirmed"
+      ],
+      "acceptance": "Focus vs committed selection distinct; locked options cannot proceed; selected ID persists."
+    },
+    {
+      "id": "level-select",
+      "title": "Level select / 스테이지 선택",
+      "opengame_type": "mode and level select",
+      "aliases": [
+        "level",
+        "level select",
+        "stage",
+        "스테이지",
+        "레벨 선택"
+      ],
+      "interface_element": "level-selection",
+      "genres": [
+        "all"
+      ],
+      "player_decision": "Which content is unlocked and what are its conditions?",
+      "anatomy": [
+        "stage list/map",
+        "requirements",
+        "difficulty",
+        "records",
+        "start"
+      ],
+      "states": [
+        "locked",
+        "unlocked",
+        "completed",
+        "selected"
+      ],
+      "acceptance": "Locked stage explains requirement; selection opens correct level; progress agrees with save."
+    },
+    {
+      "id": "pause",
+      "title": "Pause / 일시정지",
+      "opengame_type": "pause",
+      "aliases": [
+        "pause",
+        "일시정지",
+        "정지"
+      ],
+      "interface_element": "overlay",
+      "genres": [
+        "all"
+      ],
+      "player_decision": "Can the player pause, resume or quit without unintended actions?",
+      "anatomy": [
+        "resume",
+        "settings",
+        "restart",
+        "quit"
+      ],
+      "states": [
+        "paused",
+        "confirmation",
+        "resumed"
+      ],
+      "acceptance": "Gameplay input suppression while paused; resume restores correct focus; no unintended commit."
+    },
+    {
+      "id": "loading",
+      "title": "Loading / 로딩",
+      "opengame_type": "loading",
+      "aliases": [
+        "loading",
+        "로딩",
+        "불러오기"
+      ],
+      "interface_element": "loading",
+      "genres": [
+        "all"
+      ],
+      "player_decision": "Does the player know what is happening and whether recovery exists?",
+      "anatomy": [
+        "progress/status",
+        "tip",
+        "error/retry"
+      ],
+      "states": [
+        "indeterminate",
+        "progress",
+        "failed",
+        "ready"
+      ],
+      "acceptance": "No fake progress or false success; timeout and retry respond without losing saved data."
+    }
+  ]
+}

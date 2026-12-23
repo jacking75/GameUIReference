@@ -1,0 +1,76 @@
+# GameUIReference
+
+**Game UI/UX reference research for AI coding agents.**
+게임 UI/UX를 만들 때 AI 코딩 에이전트가 적합한 레퍼런스를 찾고, 플레이어의 의사결정에 맞게 설계하고, 실제 빌드에서 검증하도록 돕는 엔진 독립형 프로젝트입니다.
+
+## Why this exists
+
+A screenshot can inspire layout and visual style, but it cannot prove that a player can complete a task. GameUIReference combines reference discovery, source provenance, reusable interaction patterns, and game-specific acceptance checks. It does not copy other games' assets or generate final art automatically.
+
+## Reference sources
+
+| Source | Best for | Evidence type / access |
+|---|---|---|
+| [Magnific – MMO game UI](https://www.magnific.com/free-photos-vectors/mmo-game-ui/2) | Frames, buttons, icons, visual style | Stock/style reference; manual browse, verify individual asset license |
+| [OpenGame GUI](https://opengame.io/gui) | Coherent generated concepts, searchable UI sets | **AI-generated**, not screenshots or footage of a released game; official public API, CLI, MCP |
+| [Game UI Database](https://www.gameuidatabase.com/) | Released-game UI reference | Manual browsing where permitted; no collector/API verified |
+| [Interface In Game](https://interfaceingame.com/) | Real game screenshots by genre and element | Manual links only; [terms prohibit scraping](https://interfaceingame.com/terms-and-conditions/) |
+
+See [source policy](sources/README.md) and [machine-readable sources](catalog/sources.json). The OpenGame [upstream database](https://github.com/opengamehq/game-ui-database) already provides a large searchable catalogue. This project consumes that service optionally, not a mirror. [game-ux-ui-skill](https://github.com/SillyToolValley/game-ux-ui-skill) is a useful related anchor-first workflow; our focus is attaching source evidence to the **player's next decision and real game-state checks**.
+
+## Quick start
+
+Requires Python 3.10+; no dependencies or API key for local commands. On Windows use `py -3` instead of `python3` if needed.
+
+```sh
+git clone https://github.com/jacking75/GameUIReference.git
+cd GameUIReference
+python3 tools/ui_ref.py validate
+python3 tools/ui_ref.py types
+python3 tools/ui_ref.py search --screen hud --genre racing --platform PC --input gamepad
+python3 tools/ui_ref.py search --screen 인벤토리 --genre rpg --source interfaceingame
+```
+
+Optional, explicitly online: use the provider's public API rather than crawling a gallery.
+
+```sh
+python3 tools/ui_ref.py search --screen hud --genre racing --source opengame --live --limit 5
+```
+
+Local search returns JSON with a selected interaction pattern, a filtered shortlist of curated page pointers and four tagged discovery routes (or selected source), search hints, and acceptance conditions. Results are **routes, not inspected screenshots**. Genre/platform/style are hints for manual sites; OpenGame accepts documented filters but input device is not an API filter. On API error, the CLI returns the local routes with `status: partial`, explicit error, and exit code 2. A successful live result is generated concept evidence only. If the host cannot reach the API, use permitted manual browsing. No download or external request by default.
+
+Run tests:
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+## Use with a coding agent (Codex, Claude Code, others)
+
+Clone this repository beside the game checkout or vend a copy into your project. Ask the agent to read [SKILL.md](SKILL.md) (or copy this skill folder with its relative resources to your agent's supported skills directory). Nothing requires a particular AI vendor, MCP connection, or engine. Example:
+
+> Read GameUIReference/SKILL.md. Design a PC arcade-driving HUD with controller-first controls. Search reference routes, pick one relevant visual anchor, document why, then implement original UI and verify actual player states (locked, ready, completed). Do not copy source images into the game.
+
+The agent should search using the requirements, inspect a few candidates (never falsely report inaccessible refs as observed), choose one coherent anchor and optionally one or two limited supports, capture its own implementation, and report behavioral checks separately from visual quality.
+
+## What is included
+
+- [16 screen patterns](catalog/patterns.json): HUD, inventory, main menu, map, objectives, dialogue, settings, shop, results, skills, lobby, tutorial, character / level selection, pause, loading. English and Korean aliases.
+- [Agent skill](SKILL.md) and [agent instructions](AGENTS.md).
+- [Source guide](sources/README.md), [pattern guide](patterns/README.md), [review checklist](checklists/ui-review.md).
+- [Reference/implementation record template](templates/reference-record.md).
+- [Worked driving-HUD example](examples/driving-hud.md), using fictional program states to explain acceptance. No real game run claimed.
+- [Seed reference catalogue](catalog/references.json): game/concept page pointers with genre and screen tags, explicitly marked as listing/API metadata only (not an inspected screenshot). Expand by adding verified page pointers, not images.
+- Python CLI, tests, and CI.
+
+## Design principles
+
+1. Solve a player decision, not a picture.
+2. Separate shipped screenshots, synthetic styling examples, stock assets, standards, and your own runtime evidence.
+3. Prefer a single strong visual anchor. If more support is needed, name its role; never blend arbitrary unrelated designs.
+4. Derive content and interaction from the target game's contract. Test edge states and real inputs, not just a normal screenshot.
+5. Keep original art, data, icons, names and layout composition; respect source permissions. External links are references, not included assets. No automatic scraping of other sites, no redistribution of game captures, no login credentials.
+6. Report unknowns honestly. A static screenshot, a headless state test and a real player usability assessment are different evidence.
+
+## Status
+
+Initial working release: local reference routing and checks; optional public OpenGame API client. This is not an exhaustive database or a measured superiority claim. Remote availability varies; tests use mocked responses rather than requiring the internet. Contributions should add verifiable source links and original design observations, not dump images. See [source policy](sources/README.md).
