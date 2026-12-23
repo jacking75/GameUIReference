@@ -29,6 +29,9 @@ class TestReference(unittest.TestCase):
         self.assertEqual(r["candidates"][-1]["evidence_kind"],"generated_style_reference")
         c,r=self.run_cli("search","--screen","hud","--genre","nonexistent")
         self.assertEqual(r["candidates"],[])
+    def test_console_policy(self):
+        c,r=self.run_cli("policy"); self.assertEqual(c,0); self.assertEqual(r["default_profile"],"console_game")
+        c,r=self.run_cli("search","--screen","hud"); self.assertEqual(r["design_policy"]["default_profile"],"console_game")
     def test_unknown(self):
         c,r=self.run_cli("search","--screen","nonexistent"); self.assertEqual(c,2); self.assertEqual(r["status"],"error")
     def test_source(self):

@@ -1,6 +1,6 @@
 # UI/UX review checklist
 
-Mark each applicable item PASS / FAIL / NOT TESTED / NOT APPLICABLE and record artifact or observation.
+Run the mandatory [console-first gate](console-first.md) first. Mark each applicable item PASS / FAIL / NOT TESTED / NOT APPLICABLE and record artifact or observation.
 
 - [ ] Main player decision and primary action recognizable; secondary content does not obscure them.
 - [ ] Layout and visual style coherent with target art direction; no copying proprietary source assets.

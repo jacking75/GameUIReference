@@ -27,6 +27,12 @@ def norm(s):
 def read_catalog(name):
     return json.loads((ROOT / "catalog" / (name + ".json")).read_text(encoding="utf-8"))[name]
 
+def read_policy():
+    value = json.loads((ROOT / "catalog" / "design-policy.json").read_text(encoding="utf-8"))
+    if value.get("default_profile") != "console_game" or not all(value.get(k) for k in ("purpose","required_before_implementation","reject_by_default","prefer","required_review","exception_rule")):
+        raise ValueError("Missing console-first design policy")
+    return value
+
 def select_pattern(screen, patterns):
     matches = [p for p in patterns if norm(screen) in {norm(x) for x in [p["id"], *p["aliases"]]}]
     if len(matches) != 1:
@@ -133,6 +139,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("types", help="List supported screen IDs and aliases")
     sub.add_parser("sources", help="Source policy and public entry points")
+    sub.add_parser("policy", help="Mandatory console-first design policy")
     sub.add_parser("validate", help="Validate local catalog")
     search = sub.add_parser("search", help="Find reference routes and UX acceptance criteria")
     search.add_argument("--screen", required=True)
@@ -148,12 +155,15 @@ def main(argv=None):
     try:
         patterns, sources = read_catalog("patterns"), read_catalog("sources")
         references = read_catalog("references")
+        policy = read_policy()
         validate(patterns, sources, references)
         code = 0
         if args.action == "types":
             out = [{"id":p["id"],"title":p["title"],"aliases":p["aliases"]} for p in patterns]
         elif args.action == "sources":
             out = sources
+        elif args.action == "policy":
+            out = policy
         elif args.action == "validate":
             out = validate(patterns,sources,references)
         else:
@@ -165,7 +175,7 @@ def main(argv=None):
             routes = candidate_routes(p,sources,args.source,genre,args.platform,args.input_mode,args.style,args.query)
             out = {"schema_version":1,"status":"ok","request":{"screen":p["id"], "genre":genre,
                    "platform":args.platform,"input":args.input_mode,"style":args.style,"query":args.query},
-                   "pattern":p,"candidates":shortlist(p,references,args.source,genre,args.platform)[:args.limit],"routes":routes,"note":"Routes guide discovery, not inspected or ranked screenshots. Verify all conditions visually. No media downloaded."}
+                   "design_policy":policy,"pattern":p,"candidates":shortlist(p,references,args.source,genre,args.platform)[:args.limit],"routes":routes,"note":"Routes guide discovery, not inspected or ranked screenshots. Verify all conditions visually. No media downloaded."}
             if args.live:
                 route = next(r for r in routes if r["id"]=="opengame")
                 try:

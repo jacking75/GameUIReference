@@ -3,6 +3,10 @@
 **Game UI/UX reference research for AI coding agents.**
 게임 UI/UX를 만들 때 AI 코딩 에이전트가 적합한 레퍼런스를 찾고, 플레이어의 의사결정에 맞게 설계하고, 실제 빌드에서 검증하도록 돕는 엔진 독립형 프로젝트입니다.
 
+## Core purpose: Stop web-app-looking game UI
+
+**게임을 HTML/CSS, Three.js, React 등으로 만들더라도 웹앱 같은 UI를 만들어서는 안 됩니다.** AI coding agents tend to default to familiar website shells, panels and card grids. This project exists specifically to prevent that. Default to the visual and interaction conventions of relevant shipped console games, regardless of the target platform or rendering stack. Use [the mandatory console-first gate](checklists/console-first.md) and [machine-readable design policy](catalog/design-policy.json); document only justified genre-specific exceptions.
+
 ## Why this exists
 
 A screenshot can inspire layout and visual style, but it cannot prove that a player can complete a task. GameUIReference combines reference discovery, source provenance, reusable interaction patterns, and game-specific acceptance checks. It does not copy other games' assets or generate final art automatically.
@@ -26,6 +30,7 @@ Requires Python 3.10+; no dependencies or API key for local commands. On Windows
 git clone https://github.com/jacking75/GameUIReference.git
 cd GameUIReference
 python3 tools/ui_ref.py validate
+python3 tools/ui_ref.py policy
 python3 tools/ui_ref.py types
 python3 tools/ui_ref.py search --screen hud --genre racing --platform PC --input gamepad
 python3 tools/ui_ref.py search --screen 인벤토리 --genre rpg --source interfaceingame
@@ -48,9 +53,9 @@ python3 -m unittest discover -s tests -v
 
 Clone this repository beside the game checkout or vend a copy into your project. Ask the agent to read [SKILL.md](SKILL.md) (or copy this skill folder with its relative resources to your agent's supported skills directory). Nothing requires a particular AI vendor, MCP connection, or engine. Example:
 
-> Read GameUIReference/SKILL.md. Design a PC arcade-driving HUD with controller-first controls. Search reference routes, pick one relevant visual anchor, document why, then implement original UI and verify actual player states (locked, ready, completed). Do not copy source images into the game.
+> Read GameUIReference/SKILL.md. Apply the console-first gate even though the game runs in a browser. Design a PC arcade-driving HUD with controller-first controls. Search reference routes, pick one relevant visual anchor, document why, then implement original UI and verify actual player states (locked, ready, completed). Do not copy source images into the game.
 
-The agent should search using the requirements, inspect a few candidates (never falsely report inaccessible refs as observed), choose one coherent anchor and optionally one or two limited supports, capture its own implementation, and report behavioral checks separately from visual quality.
+The agent must reject a generic web-app shell unless explicitly justified by game genre. Search using the requirements, inspect a few candidates (never falsely report inaccessible refs as observed), choose one coherent anchor and optionally one or two limited supports, capture its own implementation, and report behavioral checks separately from visual quality.
 
 ## What is included
 
@@ -64,16 +69,17 @@ The agent should search using the requirements, inspect a few candidates (never 
 
 ## Interactive sample: BASELINE OPEN Tennis
 
-[Try the Three.js tennis UI prototype locally](examples/tennis-ui/README.md). It includes player/court selection, a working dummy scoring flow, HUD, pause, victory/defeat, settings and direct state presets, with original procedural assets and [reference decision record](examples/tennis-ui/REFERENCE.md). No full tennis gameplay required.
+[Try the Three.js tennis UI prototype locally](examples/tennis-ui/README.md). It includes player/court selection, a working dummy scoring flow, HUD, pause, victory/defeat, settings and direct state presets, with a cinematic title, full-screen athlete selection, gamepad-first navigation, original art and procedural court, plus [reference decision record](examples/tennis-ui/REFERENCE.md). No full tennis gameplay required.
 
 ## Design principles
 
-1. Solve a player decision, not a picture.
-2. Separate shipped screenshots, synthetic styling examples, stock assets, standards, and your own runtime evidence.
-3. Prefer a single strong visual anchor. If more support is needed, name its role; never blend arbitrary unrelated designs.
-4. Derive content and interaction from the target game's contract. Test edge states and real inputs, not just a normal screenshot.
-5. Keep original art, data, icons, names and layout composition; respect source permissions. External links are references, not included assets. No automatic scraping of other sites, no redistribution of game captures, no login credentials.
-6. Report unknowns honestly. A static screenshot, a headless state test and a real player usability assessment are different evidence.
+1. A web implementation is **not** a website visual brief. Use a console-game composition, focus-first controls and real state feedback.
+2. Solve a player decision, not a picture.
+3. Separate shipped screenshots, synthetic styling examples, stock assets, standards, and your own runtime evidence.
+4. Prefer a single strong visual anchor. If more support is needed, name its role; never blend arbitrary unrelated designs.
+5. Derive content and interaction from the target game's contract. Test edge states and real inputs, not just a normal screenshot.
+6. Keep original art, data, icons, names and layout composition; respect source permissions. External links are references, not included assets. No automatic scraping of other sites, no redistribution of game captures, no login credentials.
+7. Report unknowns honestly. A static screenshot, a headless state test and a real player usability assessment are different evidence.
 
 ## Status
 

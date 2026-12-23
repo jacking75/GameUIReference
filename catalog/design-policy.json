@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "default_profile": "console_game",
+  "purpose": "Prevent AI coding agents from defaulting to generic web-app or SaaS UI when building games, including games implemented with web technologies.",
+  "platform_rule": "A web implementation is not a web-app visual brief. Use the game's genre and target shipped-game experience, not its technology stack, to choose the UI.",
+  "required_before_implementation": [
+    "Choose the player decision and screen role.",
+    "Inspect a relevant shipped-game visual anchor if accessible; record what was actually observed. Generated or stock art is not a shipped anchor.",
+    "Choose a coherent full-screen game composition and interaction flow, not a generic app shell.",
+    "Define focus, confirm, back, navigation, and meaningful runtime states."
+  ],
+  "reject_by_default": [
+    "Website navbar, persistent dashboard sidebar, page-style header/footer",
+    "Unmotivated card grids, KPI tiles, tables and form-like settings copied from admin applications",
+    "Web product landing-page copy and marketing CTA styling inside game menu flows",
+    "Tiny mouse-only controls, hover-dependent discovery or inconsistent keyboard/controller focus",
+    "HUD panels obscuring the world or equal-weight information unrelated to the immediate player decision",
+    "Static images presented as proof of actual interaction or player usability"
+  ],
+  "prefer": [
+    "A cinematic game title or appropriate launch flow and full-viewport presentation",
+    "Screen-specific composition: dominant player/world/action, deliberate hierarchy and genre-appropriate typography",
+    "Focus-first menus with large clear selection, consistent confirm/back and device-appropriate hints",
+    "Sequential selection screens or purposeful overlays when each step has a distinct decision",
+    "Contextual gameplay HUD with compact critical indicators, readable from play distance",
+    "Result and pause screens that visibly communicate game state instead of web modal decoration"
+  ],
+  "exception_rule": "Cards, grids, panels, lists and forms are valid when the game or genre needs them (inventory, tactics, management, MMO, accessibility settings). Document the relevant player task and shipped-game evidence. Do not ban a useful game pattern merely because web apps also use it.",
+  "required_review": [
+    "Capture actual playable screen at target aspect ratio; compare composition and visual hierarchy to a chosen relevant reference.",
+    "Record GAME-LIKE / WEB-APP-LIKE / NOT REVIEWED, with concrete visible reasons; if WEB-APP-LIKE, revise before declaring completion.",
+    "Verify focus moves, confirm and back, disabled/missing selection, pause and outcome as applicable.",
+    "Test real game-state transitions and the visible HUD separately; physical controller and human usability must be labeled NOT TESTED if not observed."
+  ]
+}

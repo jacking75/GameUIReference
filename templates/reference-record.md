@@ -5,6 +5,8 @@
 - Screen / primary player decision:
 - Platform / viewport / input:
 - Art direction and constraints:
+- UI profile (default console_game; justify exceptions):
+- Primary game composition and focus/confirm/back convention:
 
 ## References inspected
 | Source page + game/concept | Evidence kind | Observed feature | Relevant decision / avoid copying | Date |
@@ -29,3 +31,10 @@ Game revision, screen capture(s), scenario/input trace, observed result. Use PAS
 - Physical input:
 - Human usability:
 - Remaining risks:
+
+## Console visual gate (actual screenshots)
+| Screen | GAME-LIKE / WEB-APP-LIKE / NOT REVIEWED | Concrete reason and reference | Change / evidence |
+|---|---|---|---|
+| | | | |
+
+Revise unjustified WEB-APP-LIKE screens before declaring completion.

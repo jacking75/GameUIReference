@@ -94,7 +94,7 @@ export function createArena(root){
       const v=shotSide===0?1:-1;ball.position.set(Math.sin(k*Math.PI*2)*1.7,.40+Math.sin(k*Math.PI)*3.8,v*(9-k*18));a.racket.rotation.z=.38+Math.sin(k*Math.PI*2)*1.2;b.racket.rotation.z=.38+Math.sin(k*Math.PI*2+1.2);
    }else{ball.position.set(-1.1,1.04,9.2);a.racket.rotation.z=.38;b.racket.rotation.z=.38}
    if(!match&&motion){a.obj.rotation.y=Math.PI+.06*Math.sin(t);b.obj.rotation.y=.06*Math.sin(t*1.5)}
-   gl.render(scene,camera);
+   if(!['title','menu','showcase'].includes(mode))gl.render(scene,camera);
  }
  animate();
  return {configure,shot,dispose(){cancelAnimationFrame(raf);removeEventListener('resize',resize);gl.dispose();gl.domElement.remove()}};
@@ -135,7 +135,7 @@ export function createFallbackArena(root){
  ctx.fillStyle='#e0b091';ctx.beginPath();ctx.arc(px,py-scale*.91,scale*.096,0,Math.PI*2);ctx.fill();
  ctx.fillStyle='#223042';ctx.fillRect(px-scale*.10,py-scale*1.005,scale*.20,scale*.06);ctx.strokeStyle='#e6f3f4';ctx.lineWidth=Math.max(1,scale*.025);ctx.beginPath();ctx.ellipse(px+sw*2.05,py-scale*.70,scale*.075,scale*.13,.45,0,Math.PI*2);ctx.stroke();
  ctx.lineWidth=Math.max(1,scale*.012);ctx.beginPath();ctx.moveTo(px+sw*1.9,py-scale*.79);ctx.lineTo(px+sw*2.2,py-scale*.62);ctx.stroke();ctx.lineCap='butt'}
- function paint(t){frame=requestAnimationFrame(paint);if(t-last<38)return;last=t;const mode=config.screen,match=['match','pause','results'].includes(mode),portrait=w<h;
+ function paint(t){frame=requestAnimationFrame(paint);if(t-last<38)return;last=t;const mode=config.screen;if(['title','menu','showcase'].includes(mode))return;const match=['match','pause','results'].includes(mode),portrait=w<h;
  if(match){camera.position.set(0,portrait?20:15,portrait?32:26.4);aim.set(0,0,-1.2)}else{camera.position.set(16.4,10.9,25.5);aim.set(-5,0,-2.1)}
  camera.lookAt(aim);camera.updateMatrixWorld();const c=COURTS.find(x=>x.id===config.court)||COURTS[0];
  const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#0d1b31');grad.addColorStop(.45,'#233e59');grad.addColorStop(1,'#132b3f');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
