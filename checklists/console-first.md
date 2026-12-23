@@ -28,3 +28,6 @@ If a screen reads as a dashboard or website and this isn't a documented genre-sp
 
 ## Worked contrast
 [BASELINE OPEN](../examples/tennis-ui/README.md): a web game that originally looked too much like a web app. V2 uses full-bleed title/menu art, one selected athlete with a roster strip, separate opponent/court steps, a compact broadcast score and unframed pause overlay. It still uses Three.js and ordinary browser technology. Art alone is not the fix: focus/confirm/back and actual scoring states must match.
+
+## Genre gate
+Read [genre-specific.md](genre-specific.md) before designing. A console-like screen that could be exchanged with another genre's screen after hiding art and labels still needs genre-specific justification. See the [FPS remake](../examples/fps-ui/REFERENCE.md).

@@ -1,8 +1,10 @@
-import test from 'node:test';import assert from 'node:assert/strict';
-import {newRun,transition,prompt} from '../src/state.js';
-test('full charge pulse then empty is blocked without extra counts',()=>{let s=newRun('relay','nova');for(let i=0;i<5;i++)s=transition(s,'pulse');assert.equal(s.charge,0);assert.equal(s.pulses,5);s=transition(s,'pulse');assert.equal(s.pulses,5);assert.equal(s.last,'RECHARGE REQUIRED')});
-test('reload moves reserve only up to capacity',()=>{let s=newRun('relay','arc','standard','empty');s=transition(s,'reload');assert.equal(s.charge,8);assert.equal(s.reserve,8);s=transition(s,'reload');assert.equal(s.refills,1);assert.equal(s.reserve,8)});
-test('shield first, then health, and terminal failure',()=>{let s=newRun();s=transition(s,'damage');assert.equal(s.health,100);assert.equal(s.shield,5);s=transition(s,'damage');assert.equal(s.health,80);assert.equal(s.shield,0);s=newRun('relay','pulse','standard','critical');s=transition(s,'damage');assert.equal(s.health,0);assert.equal(s.outcome,'failed');assert.equal(transition(s,'interact'),s)});
-test('all cores recovered is not mission completion until extraction',()=>{let s=newRun('lab');s=transition(transition(s,'interact'),'interact');assert.equal(s.progress,2);assert.equal(s.outcome,null);assert.equal(prompt(s),'EXTRACT');s=transition(s,'interact');assert.equal(s.outcome,'success');assert.equal(transition(s,'damage'),s)});
-test('different mission, difficulty and tool configure actual UI state',()=>{let s=newRun('exodus','nova','veteran');assert.equal(s.goal,4);assert.equal(s.charge,5);s=transition(s,'damage');assert.equal(s.health,95);assert.equal(s.shield,0)});
-test('ready preset still requires explicit extraction',()=>{let s=newRun('relay','pulse','standard','ready');assert.equal(s.progress,s.goal);assert.equal(s.outcome,null);assert.equal(transition(s,'interact').outcome,'success')});
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {newMatch,transition,formatTime} from '../src/state.js';
+test('energy values are bounded and recharge preserves total',()=>{let s=newMatch();s=transition(s,'pulse');assert.equal(s.ammo,29);s=transition(s,'reload');assert.equal(s.ammo,30);assert.equal(s.reserve,89)});
+test('empty pulse does not decrement below zero',()=>{let s=newMatch('arena','standard','empty');assert.equal(transition(s,'pulse').ammo,0)});
+test('health is bounded and respawn restores it',()=>{let s=newMatch('arena','standard','critical');s=transition(s,'damage');assert.equal(s.health,0);assert.equal(transition(s,'respawn').health,100)});
+test('score threshold wins and results are frozen',()=>{let s={...newMatch(),blue:49};s=transition(s,'point');assert.equal(s.result,'victory');assert.equal(transition(s,'enemyPoint'),s)});
+test('opponent can win',()=>{let s={...newMatch(),red:49};assert.equal(transition(s,'enemyPoint').result,'defeat')});
+test('timer resolves a draw or leader',()=>{let s={...newMatch(),seconds:1,red:32};assert.equal(transition(s,'tick').result,'draw');assert.equal(formatTime(254),'4:14')});
+test('mode and kit modify their own HUD state',()=>{let s=newMatch('zone','guard');assert.equal(s.target,100);assert.equal(s.capacity,24)});

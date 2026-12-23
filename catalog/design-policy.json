@@ -7,7 +7,8 @@
     "Choose the player decision and screen role.",
     "Inspect a relevant shipped-game visual anchor if accessible; record what was actually observed. Generated or stock art is not a shipped anchor.",
     "Choose a coherent full-screen game composition and interaction flow, not a generic app shell.",
-    "Define focus, confirm, back, navigation, and meaningful runtime states."
+    "Define focus, confirm, back, navigation, and meaningful runtime states.",
+    "Identify the game subgenre and loop; inspect released-game references for every major screen family (lobby/menu, setup, HUD, pause, outcome) that is in scope. Record unavailable visual evidence."
   ],
   "reject_by_default": [
     "Website navbar, persistent dashboard sidebar, page-style header/footer",
@@ -15,7 +16,8 @@
     "Web product landing-page copy and marketing CTA styling inside game menu flows",
     "Tiny mouse-only controls, hover-dependent discovery or inconsistent keyboard/controller focus",
     "HUD panels obscuring the world or equal-weight information unrelated to the immediate player decision",
-    "Static images presented as proof of actual interaction or player usability"
+    "Static images presented as proof of actual interaction or player usability",
+    "Reusing a visually interchangeable layout from an unrelated game genre without a justified match of player decisions, even if it looks console-like."
   ],
   "prefer": [
     "A cinematic game title or appropriate launch flow and full-viewport presentation",
@@ -30,6 +32,7 @@
     "Capture actual playable screen at target aspect ratio; compare composition and visual hierarchy to a chosen relevant reference.",
     "Record GAME-LIKE / WEB-APP-LIKE / NOT REVIEWED, with concrete visible reasons; if WEB-APP-LIKE, revise before declaring completion.",
     "Verify focus moves, confirm and back, disabled/missing selection, pause and outcome as applicable.",
-    "Test real game-state transitions and the visible HUD separately; physical controller and human usability must be labeled NOT TESTED if not observed."
+    "Test real game-state transitions and the visible HUD separately; physical controller and human usability must be labeled NOT TESTED if not observed.",
+    "Compare a rendered screen to both its chosen genre reference and unrelated game examples with art, color, title and logo mentally hidden. Record genre-specific hierarchy or redesign."
   ]
 }

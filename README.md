@@ -7,6 +7,8 @@
 
 **게임을 HTML/CSS, Three.js, React 등으로 만들더라도 웹앱 같은 UI를 만들어서는 안 됩니다.** AI coding agents tend to default to familiar website shells, panels and card grids. This project exists specifically to prevent that. Default to the visual and interaction conventions of relevant shipped console games, regardless of the target platform or rendering stack. Use [the mandatory console-first gate](checklists/console-first.md) and [machine-readable design policy](catalog/design-policy.json); document only justified genre-specific exceptions.
 
+**Genre-specific gate:** even a console-like game UI must resemble the intended genre's screen hierarchy and decisions, not a reusable skin from another game. See [genre-specific UI gate](checklists/genre-specific.md).
+
 ## Why this exists
 
 A screenshot can inspire layout and visual style, but it cannot prove that a player can complete a task. GameUIReference combines reference discovery, source provenance, reusable interaction patterns, and game-specific acceptance checks. It does not copy other games' assets or generate final art automatically.
@@ -73,7 +75,7 @@ The agent must reject a generic web-app shell unless explicitly justified by gam
 
 ## Interactive sample: ECHO PROTOCOL (FPS)
 
-[Try the Three.js console FPS UI prototype locally](examples/fps-ui/README.md). Original sci-fi artwork, operation and equipment selection, compact in-game HUD, map, pause, options, critical states and success/failure debrief. Dummy state transitions only; no combat. See [reference decision record](examples/fps-ui/REFERENCE.md).
+[Try the Three.js console FPS UI prototype locally](examples/fps-ui/README.md). V2 is based on shipped multiplayer FPS references: playlist/party lobby, loadouts, operator preview, compact score/time HUD, team scoreboard, pause, settings and match recap. The previous campaign-like composition was replaced after it resembled the tennis sample. Dummy state transitions only; no combat. See [reference decision record](examples/fps-ui/REFERENCE.md).
 
 ## Design principles
 
