@@ -71,6 +71,10 @@ The agent must reject a generic web-app shell unless explicitly justified by gam
 
 [Try the Three.js tennis UI prototype locally](examples/tennis-ui/README.md). It includes player/court selection, a working dummy scoring flow, HUD, pause, victory/defeat, settings and direct state presets, with a cinematic title, full-screen athlete selection, gamepad-first navigation, original art and procedural court, plus [reference decision record](examples/tennis-ui/REFERENCE.md). No full tennis gameplay required.
 
+## Interactive sample: ECHO PROTOCOL (FPS)
+
+[Try the Three.js console FPS UI prototype locally](examples/fps-ui/README.md). Original sci-fi artwork, operation and equipment selection, compact in-game HUD, map, pause, options, critical states and success/failure debrief. Dummy state transitions only; no combat. See [reference decision record](examples/fps-ui/REFERENCE.md).
+
 ## Design principles
 
 1. A web implementation is **not** a website visual brief. Use a console-game composition, focus-first controls and real state feedback.
