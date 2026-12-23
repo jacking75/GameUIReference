@@ -62,6 +62,10 @@ The agent should search using the requirements, inspect a few candidates (never 
 - [Seed reference catalogue](catalog/references.json): game/concept page pointers with genre and screen tags, explicitly marked as listing/API metadata only (not an inspected screenshot). Expand by adding verified page pointers, not images.
 - Python CLI, tests, and CI.
 
+## Interactive sample: BASELINE OPEN Tennis
+
+[Try the Three.js tennis UI prototype locally](examples/tennis-ui/README.md). It includes player/court selection, a working dummy scoring flow, HUD, pause, victory/defeat, settings and direct state presets, with original procedural assets and [reference decision record](examples/tennis-ui/REFERENCE.md). No full tennis gameplay required.
+
 ## Design principles
 
 1. Solve a player decision, not a picture.
