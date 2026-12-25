@@ -20,3 +20,7 @@ Read this file in the GameUIReference directory. All paths below are relative to
 9. **Report:** links and chosen anchor, changes, concrete checks and observed results, untested items. Separate game-state pass from visible UI pass and human usability. If not runnable, mark NOT TESTED, never "works".
 
 Keep game references external. Never put another game's screenshots/videos into a public repository or shipped product without permission.
+
+## 출시 게임 UI 증거 우선
+
+Read [released UI cases](released-ui/README.md), [visual gallery](released-ui/gallery.md) and [anti-web-app acceptance](released-ui/anti-web-app.md). Run `python tools/ui_ref.py cases --genre <genre> --screen <screen>` to find concrete examples; distinguish image-backed observations and official documentation, and original implementation requirements. Do not reproduce assets. Provide gameplay, menu, settings and results captures plus actual supported input verification.

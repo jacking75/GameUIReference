@@ -1,3 +1,7 @@
 # Agent entry point
 
 Read [SKILL.md](SKILL.md) and the mandatory [console-first gate](checklists/console-first.md) and [genre-specific gate](checklists/genre-specific.md) when designing or evaluating game UI. Relevant shipped-game visual references must cover the major screen families; do not reuse an unrelated genre's composition. The central purpose is preventing the default generic web-app look even for browser games. Console style and game-focused interactions are the default; justify genre-specific exceptions, and inspect actual build screenshots before completion. For changes to this repository, run `python3 tools/ui_ref.py validate` and `python3 -m unittest discover -s tests -v`. Keep CLI standard-library-only, deterministic offline and JSON-first. No credentials, bulk media, scraping or runtime data from private games. Explicitly distinguish discovery link from observed evidence. Do not add non-public project details to this public repository. Do not claim UX or engine compatibility without evidence.
+
+## 출시 게임 UI 증거 우선
+
+Read [released UI cases](released-ui/README.md), [visual gallery](released-ui/gallery.md) and [anti-web-app acceptance](released-ui/anti-web-app.md). Run `python tools/ui_ref.py cases --genre <genre> --screen <screen>` to find concrete examples; distinguish image-backed observations and official documentation, and original implementation requirements. Do not reproduce assets. Provide gameplay, menu, settings and results captures plus actual supported input verification.

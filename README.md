@@ -1,5 +1,19 @@
 # GameUIReference
 
+## 출시 게임 실제 UI/UX (우선 참고)
+
+- [32개 출시작 UI/UX 사례](released-ui/README.md): 실제 퍼블리셔 공개 UI 69장(28개 게임), 나머지 4개는 공식 문서 근거.
+- [실제 스크린샷 갤러리](released-ui/gallery.md): 장르별 화면을 바로 확인하고 개별 카드로 이동.
+- [웹앱과 게임 UI의 차이 / 코딩 에이전트 구현·검수 기준](released-ui/anti-web-app.md)
+- [검색용 데이터](catalog/released-cases.json): 화면·장르·플랫폼·게임명·UI 특징 검색.
+
+```bash
+python tools/ui_ref.py cases --genre fighting --screen hud
+python tools/ui_ref.py cases --screen settings --query F1
+```
+
+기존 검색 경로는 유지한다. 먼저 실제 출시 사례를 선택해 관찰 근거와 새 게임의 설계 요구사항을 구분한다.
+
 **Game UI/UX reference research for AI coding agents.**
 게임 UI/UX를 만들 때 AI 코딩 에이전트가 적합한 레퍼런스를 찾고, 플레이어의 의사결정에 맞게 설계하고, 실제 빌드에서 검증하도록 돕는 엔진 독립형 프로젝트입니다.
 

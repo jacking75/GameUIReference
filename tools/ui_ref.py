@@ -134,6 +134,62 @@ def validate(patterns, sources, references):
             raise ValueError("Reference evidence kind mismatch")
     return {"status":"ok","patterns":len(patterns),"sources":len(sources),"references":len(references)}
 
+def validate_cases(cases, patterns):
+    known = {p["id"] for p in patterns}
+    ids = set()
+    images = 0
+    for c in cases:
+        if c["id"] in ids or not c["genres"] or not c["platforms"]:
+            raise ValueError("Invalid released case: " + c["id"])
+        ids.add(c["id"])
+        for field in ("title", "release", "ui_type", "player_decision", "implementation_prompt",
+                      "interaction_spec", "acceptance", "release_evidence", "verification"):
+            if not c.get(field):
+                raise ValueError("Missing released case field: " + field)
+        if not c["release_evidence"].startswith("https://") or not (ROOT / c["doc_path"]).is_file():
+            raise ValueError("Invalid release source or card")
+        covered = set()
+        for o in c["observations"]:
+            if not o["description"] or not o["source_url"].startswith("https://") or not o["screens"]:
+                raise ValueError("Invalid observation")
+            covered.update(o["screens"])
+            if o["evidence_kind"] == "publisher_image_observed":
+                if not all(o.get(k, "").startswith("https://") for k in ("image_url", "thumbnail_url")):
+                    raise ValueError("Missing observed image URL")
+                images += 1
+            elif o["evidence_kind"] != "publisher_documentation" or "image_url" in o or "thumbnail_url" in o:
+                raise ValueError("Invalid documentation-only observation")
+        if covered != set(c["screens"]) or not covered or not covered.issubset(known):
+            raise ValueError("Unknown or inconsistent released screen: " + c["id"])
+    return {"released_cases": len(cases), "observed_images": images,
+            "image_backed_games": sum(any(o["evidence_kind"] == "publisher_image_observed"
+                                          for o in c["observations"]) for c in cases)}
+
+
+def find_cases(cases, screen="", genre="", platform="", query="", limit=5):
+    additional = {"격투":"fighting", "리듬":"rhythm", "퍼즐":"puzzle",
+                  "카드":"card", "로그라이크":"roguelike", "플랫포머":"platformer"}
+    genre = additional.get(norm(genre), GENRE_ALIASES.get(norm(genre), norm(genre)))
+    matches = []
+    for c in cases:
+        if screen and screen not in c["screens"]:
+            continue
+        if genre and genre not in c["genres"]:
+            continue
+        if platform and norm(platform) not in {norm(p) for p in c["platforms"]}:
+            continue
+        searchable = norm(" ".join([c["title"], c["id"], c["ui_type"], c["player_decision"],
+                                     c["implementation_prompt"], c["interaction_spec"], *c["genres"],
+                                     *c["screens"], *(o["description"] for o in c["observations"])]))
+        if query and not all(token in searchable for token in norm(query).split()):
+            continue
+        evidence = [o for o in c["observations"] if not screen or screen in o["screens"]]
+        image_proof = any(o["evidence_kind"] == "publisher_image_observed" for o in evidence)
+        matches.append({**c, "matched_observations": evidence,
+                        "matched_image_evidence": image_proof})
+    return sorted(matches, key=lambda c: (not c["matched_image_evidence"], c["title"].casefold()))[:limit]
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
@@ -141,6 +197,12 @@ def main(argv=None):
     sub.add_parser("sources", help="Source policy and public entry points")
     sub.add_parser("policy", help="Mandatory console-first design policy")
     sub.add_parser("validate", help="Validate local catalog")
+    cases_parser = sub.add_parser("cases", help="Search inspected released-game UI and official documentation")
+    cases_parser.add_argument("--screen", default="")
+    cases_parser.add_argument("--genre", default="")
+    cases_parser.add_argument("--platform", default="")
+    cases_parser.add_argument("--query", default="")
+    cases_parser.add_argument("--limit", type=int, default=10)
     search = sub.add_parser("search", help="Find reference routes and UX acceptance criteria")
     search.add_argument("--screen", required=True)
     search.add_argument("--genre", default="")
@@ -155,6 +217,8 @@ def main(argv=None):
     try:
         patterns, sources = read_catalog("patterns"), read_catalog("sources")
         references = read_catalog("references")
+        cases = read_catalog("released-cases")
+        case_stats = validate_cases(cases, patterns)
         policy = read_policy()
         validate(patterns, sources, references)
         code = 0
@@ -165,7 +229,12 @@ def main(argv=None):
         elif args.action == "policy":
             out = policy
         elif args.action == "validate":
-            out = validate(patterns,sources,references)
+            out = {**validate(patterns,sources,references), **case_stats}
+        elif args.action == "cases":
+            if not 1 <= args.limit <= 100: raise ValueError("--limit must be 1..100")
+            screen = select_pattern(args.screen, patterns)["id"] if args.screen else ""
+            out = {"status":"ok", "cases":find_cases(cases, screen, args.genre, args.platform, args.query, args.limit),
+                   "note":"Matched evidence only; prompts and acceptance are design recommendations, not verified original game behavior."}
         else:
             if not 1 <= args.limit <= 20: raise ValueError("--limit must be 1..20")
             if args.live and args.source not in (None,"opengame"):
@@ -176,6 +245,7 @@ def main(argv=None):
             out = {"schema_version":1,"status":"ok","request":{"screen":p["id"], "genre":genre,
                    "platform":args.platform,"input":args.input_mode,"style":args.style,"query":args.query},
                    "design_policy":policy,"pattern":p,"candidates":shortlist(p,references,args.source,genre,args.platform)[:args.limit],"routes":routes,"note":"Routes guide discovery, not inspected or ranked screenshots. Verify all conditions visually. No media downloaded."}
+            out["released_cases"] = find_cases(cases, p["id"], genre, args.platform, args.query, args.limit) if not args.source else []
             if args.live:
                 route = next(r for r in routes if r["id"]=="opengame")
                 try:
