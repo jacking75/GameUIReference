@@ -35,6 +35,7 @@ A screenshot can inspire layout and visual style, but it cannot prove that a pla
 | [OpenGame GUI](https://opengame.io/gui) | Coherent generated concepts, searchable UI sets | **AI-generated**, not screenshots or footage of a released game; official public API, CLI, MCP |
 | [Game UI Database](https://www.gameuidatabase.com/) | Released-game UI reference | Manual browsing where permitted; no collector/API verified |
 | [Interface In Game](https://interfaceingame.com/) | Real game screenshots by genre and element | Manual links only; [terms prohibit scraping](https://interfaceingame.com/terms-and-conditions/) |
+| [Gamelooks](https://gamelooks.dev/game-ui) | HUDs, menus, shops and maps of released games, by screen type | Pictures of real games; manual browsing, or a hosted MCP server with an account. Closed source, the full library is paid |
 
 See [source policy](sources/README.md) and [machine-readable sources](catalog/sources.json). The OpenGame [upstream database](https://github.com/opengamehq/game-ui-database) already provides a large searchable catalogue. This project consumes that service optionally, not a mirror. [game-ux-ui-skill](https://github.com/SillyToolValley/game-ux-ui-skill) is a useful related anchor-first workflow; our focus is attaching source evidence to the **player's next decision and real game-state checks**.
 
